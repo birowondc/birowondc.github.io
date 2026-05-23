@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birow | Portail</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="hero" id="accueil">
+        <section class="hero-content">
+
+            <h1>Bonjour, je suis <strong>Birow</strong></h1>
+
+<p class="subtitle">
+  Bonjour, le site a été complètement inspiré de Stravaxx, notamment dans son approche visuelle et certaines fonctionnalités. 
+  Nous tenons à reconnaître son travail et vous invitons à découvrir son site :
+  <a href="https://www.datacores.org/" target="_blank">
+    https://www.datacores.org/
+  </a>.
+</p>
+
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">Me contacter</a>
+                <a href="#projets" class="btn btn-secondary">Voir mes projets</a>
+            </div>
+
+            <div class="socials">
+                <a href="https://guns.lol/birowondc" target="_blank" rel="noopener">
+                    <span>♕</span> birowondc
+                </a>
+                <a href="https://discord.gg/cXX6F8H3Xs" target="_blank" rel="noopener">
+                    <span>⌘</span> Discord PV | Empire
+                </a>
+            </div>
+        </section>
+
+        <section class="hero-visual" aria-label="Photo de profil">
+            <div class="glow"></div>
+            <div class="avatar-wrap">
+                <img src="profile-photo.png" alt="Photo de Birow" class="avatar">
+            </div>
+            
+        </section>
+
+        <div class="scroll-indicator">
+            <span>Scroll pour me contacter.</span>
+            <div class="mouse"><i></i></div>
+        </div>
+    </main>
+
+
+    <section class="contact" id="contact">
+        <div class="contact-card">
+            <h2>Contacter Birow</h2>
+            <p class="contact-subtitle">Envoie-moi un message privé directement depuis le site. Il me sera transmis directement sur mon serveur Discord privé.</p>
+
+            <form id="webhook-form">
+                <div class="input-group">
+                    <label for="username">Ton pseudo Discord.</label>
+                    <input type="text" id="username" placeholder="Ex : birowondc" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="message">Ton message.</label>
+                    <textarea id="message" rows="5" placeholder="Écris ton message ici..." required></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">Envoyer le message</button>
+                <p id="form-status" class="status-msg"></p>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById("webhook-form");
+        const statusMsg = document.getElementById("form-status");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const webhookUrl = "https://discord.com/api/webhooks/1507746329999315124/BvzUDjSeS9G8P-MldxOs-0HqT_RhV-I_fyCFEHFix4zHPfOH_aHVHAqVTRk52hJX4PnZ";
+            const username = document.getElementById("username").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!username || !message) {
+                statusMsg.textContent = "Merci de remplir tous les champs.";
+                statusMsg.className = "status-msg error";
+                return;
+            }
+
+            statusMsg.textContent = "Envoi en cours...";
+            statusMsg.className = "status-msg";
+
+            const payload = {
+                username: "Contact Site Web - Birow",
+                embeds: [{
+                    title: "Nouveau message reçu",
+                    color: 7951027,
+                    fields: [
+                        { name: "Pseudo / Discord", value: username, inline: false },
+                        { name: "Message", value: message, inline: false }
+                    ],
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    statusMsg.textContent = "Message envoyé avec succès à Birow!";
+                    statusMsg.className = "status-msg success";
+                    form.reset();
+                } else {
+                    statusMsg.textContent = "Erreur lors de l’envoi du message. Dans ce cas, Birow va régler le problème bientôt..";
+                    statusMsg.className = "status-msg error";
+                }
+            } catch (error) {
+                statusMsg.textContent = "Erreur réseau.";
+                statusMsg.className = "status-msg error";
+            }
+        });
+    </script>
+</body>
+</html>
